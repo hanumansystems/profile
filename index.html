@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hanuman Systems</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --text: #17202a;
+      --muted: #5d6d7e;
+      --brand: #0f6b5f;
+      --brand-dark: #0a4d45;
+      --line: #d9e2ec;
+      --panel: #ffffff;
+      --accent: #f5b942;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 28px 16px;
+    }
+
+    .profile-box {
+      width: min(100%, 920px);
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 18px 45px rgba(23, 32, 42, 0.10);
+      overflow: hidden;
+    }
+
+    .top {
+      padding: 30px;
+      background: linear-gradient(135deg, #0f6b5f, #1c7c8c);
+      color: white;
+    }
+
+    .top h1 {
+      margin: 0 0 8px;
+      font-size: clamp(28px, 5vw, 44px);
+      letter-spacing: 0;
+    }
+
+    .top p {
+      margin: 0;
+      max-width: 680px;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 17px;
+    }
+
+    .action-area {
+      padding: 26px 30px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .action-area span {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .show-link {
+      appearance: none;
+      border: 0;
+      border-radius: 6px;
+      background: var(--brand);
+      color: white;
+      padding: 12px 18px;
+      min-height: 44px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 160ms ease, transform 160ms ease;
+    }
+
+    .show-link:hover,
+    .show-link:focus-visible {
+      background: var(--brand-dark);
+      transform: translateY(-1px);
+      outline: 3px solid rgba(245, 185, 66, 0.55);
+      outline-offset: 3px;
+    }
+
+    .content {
+      display: none;
+      padding: 30px;
+    }
+
+    .content.is-visible {
+      display: block;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 24px;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 28px 0 12px;
+      font-size: 19px;
+      color: var(--brand-dark);
+      letter-spacing: 0;
+    }
+
+    p {
+      margin: 0 0 14px;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 22px;
+    }
+
+    li {
+      margin: 7px 0;
+    }
+
+    .brands,
+    .strengths {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .brands li,
+    .strengths li {
+      margin: 0;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 8px 11px;
+      background: #fbfdff;
+      color: #243447;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .note {
+      margin-top: 24px;
+      padding: 16px;
+      border-left: 4px solid var(--accent);
+      background: #fff9e8;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .signature {
+      margin-top: 24px;
+      font-weight: 700;
+      color: var(--brand-dark);
+    }
+
+    @media (max-width: 620px) {
+      .top,
+      .action-area,
+      .content {
+        padding: 22px;
+      }
+
+      .action-area {
+        align-items: stretch;
+      }
+
+      .show-link {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="profile-box">
+      <div class="top">
+        <h1>Hanuman Systems</h1>
+        <p>Trusted IT hardware and electronic solutions provider based in Bangalore.</p>
+      </div>
+
+      <div class="action-area">
+        <span>Touch the link below to view the full company introduction.</span>
+        <button class="show-link" type="button" id="showProfile">View Company Profile</button>
+      </div>
+
+      <article class="content" id="companyProfile" aria-live="polite">
+        <h2>Greetings from Hanuman Systems!</h2>
+        <p>
+          We are a reliable IT hardware and electronic solutions
+          provider based in Bangalore, delivering cost-effective and high-quality infrastructure
+          solutions for diverse business needs.
+        </p>
+
+        <div class="note">
+          Short brief: Hanuman Systems supports organizations with IT hardware, refurbished systems,
+          CCTV, networking, rentals, storage, peripherals, and electronic accessories, backed by
+          competitive pricing, reliable products, prompt support, and PAN India supply capability.
+        </div>
+
+        <h3>Products and Services</h3>
+        <ul>
+          <li>IT Hardware Solutions - servers, workstations, desktops, and laptops</li>
+          <li>Refurbished laptops and desktops, quality-tested with warranty</li>
+          <li>Computer components - CPU, GPU, motherboards, storage devices, and accessories</li>
+          <li>CCTV surveillance systems - IP cameras, PTZ cameras, and night vision systems</li>
+          <li>Networking solutions - complete network setup and infrastructure</li>
+          <li>Rental services - laptops and desktops on flexible rental models</li>
+          <li>Storage solutions and IT peripherals</li>
+        </ul>
+
+        <h3>Brands and Distribution</h3>
+        <p>
+          We are associated with leading brands and solutions in the market and are an official
+          distributor of Micropac, offering high-quality electronic components and solutions for
+          industrial and embedded applications.
+        </p>
+
+        <h3>Electronic Accessories</h3>
+        <ul class="brands">
+          <li>Wireless keyboard and mouse combos</li>
+          <li>Fast charging power banks</li>
+          <li>USB-C multi chargers</li>
+          <li>Headsets and audio devices</li>
+          <li>Presentation tools and accessories</li>
+        </ul>
+
+        <h3>Our Key Strengths</h3>
+        <ul class="strengths">
+          <li>Competitive pricing</li>
+          <li>Reliable and tested products</li>
+          <li>Prompt service and technical support</li>
+          <li>PAN India supply capability</li>
+        </ul>
+
+        <div class="note">
+          We would be glad to understand your current or upcoming requirements and explore
+          opportunities to support your organization. Kindly share your requirements or let us know a
+          convenient time to connect.
+        </div>
+
+        <p class="signature">Looking forward to your valuable enquiry.<br />Hanuman Systems Team</p>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const showProfileButton = document.getElementById("showProfile");
+    const companyProfile = document.getElementById("companyProfile");
+
+    showProfileButton.addEventListener("click", () => {
+      const isVisible = companyProfile.classList.toggle("is-visible");
+      showProfileButton.textContent = isVisible ? "Hide Company Profile" : "View Company Profile";
+
+      if (isVisible) {
+        companyProfile.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  </script>
+</body>
+</html>
